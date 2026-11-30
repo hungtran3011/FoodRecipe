@@ -82,7 +82,7 @@ import {
   
   const styles = StyleSheet.create({
     scrollContainer: {
-      paddingHorizontal: 15,
+      paddingHorizontal: wp(4),
     },
     categoryContainer: {
       alignItems: "center",

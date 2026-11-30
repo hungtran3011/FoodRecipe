@@ -29,7 +29,10 @@ export default function Recipe({ categories, foods }) {
 const ArticleCard = ({ item, index, navigation }) => {
   return (
     <View
-      style={[styles.cardContainer, { paddingLeft: 20, paddingRight: 15 }]}
+      style={[
+        styles.cardContainer,
+        index % 2 === 0 ? { paddingRight: wp(1.5) } : { paddingLeft: wp(1.5) },
+      ]}
       testID="articleDisplay"
     >
       <TouchableOpacity
@@ -37,10 +40,8 @@ const ArticleCard = ({ item, index, navigation }) => {
       >
         <Image
           source={{ uri: item.recipeImage }}
-          style={[
-            styles.articleImage,
-            { height: index % 3 === 0 ? hp(25) : hp(35) },
-          ]}
+          style={styles.articleImage}
+          resizeMode="cover"
         />
         <Text style={styles.articleText} numberOfLines={1}>
           {item.recipeName.length > 20
@@ -72,14 +73,16 @@ const styles = StyleSheet.create({
     marginTop: hp(20),
   },
   cardContainer: {
-    justifyContent: "center",
+    justifyContent: "flex-start",
     marginBottom: hp(1.5),
     flex: 1, // Allows cards to grow and fill space evenly
+    maxWidth: "50%",
   },
   articleImage: {
     width: "100%",
-   
+    height: hp(28),
     borderRadius: 35,
+    overflow: "hidden",
     backgroundColor: "rgba(0, 0, 0, 0.05)", // bg-black/5
   },
   articleText: {
