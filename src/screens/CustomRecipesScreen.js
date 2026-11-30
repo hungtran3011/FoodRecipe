@@ -14,6 +14,7 @@ import {
   } from "react-native-responsive-screen";
   import { useDispatch, useSelector } from "react-redux";
   import { toggleFavorite } from "../redux/favoritesSlice";
+  import { Ionicons } from "@expo/vector-icons";
   
   export default function CustomRecipesScreen() {
     const navigation = useNavigation();
@@ -57,7 +58,11 @@ import {
         {/* Recipe Image */}
         <View style={styles.imageContainer} testID="imageContainer">
         {recipe.image && (
-            <Image source={{ uri: recipe.image }} style={styles.recipeImage} />
+            <Image
+              source={{ uri: recipe.image }}
+              style={styles.recipeImage}
+              resizeMode="cover"
+            />
           )}
         </View>
         <View
@@ -67,13 +72,17 @@ import {
             onPress={() => navigation.goBack()}
             style={styles.backButton}
           >
-            <Text>Back</Text>
+            <Ionicons name="chevron-back" size={hp(3.2)} color="#F59E0B" />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={handleToggleFavorite}
             style={styles.favoriteButton}
           >
-            <Text>{isFavourite ? "♥" : "♡"}</Text>
+            <Ionicons
+              name={isFavourite ? "heart" : "heart-outline"}
+              size={hp(3.2)}
+              color={isFavourite ? "red" : "gray"}
+            />
           </TouchableOpacity>
         </View>
   
@@ -149,7 +158,8 @@ import {
       backgroundColor: "white",
     },
     contentText: {
-      fontSize: hp(1.6),
+      fontSize: hp(2),
+      lineHeight: hp(2.8),
       color: "#4B5563",
     },
   });

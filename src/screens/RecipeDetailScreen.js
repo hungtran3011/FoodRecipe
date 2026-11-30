@@ -7,6 +7,7 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import { useDispatch, useSelector } from "react-redux"; // Redux hooks
 import { toggleFavorite } from "../redux/favoritesSlice"; // Redux action
+import { Ionicons } from "@expo/vector-icons";
 
 export default function RecipeDetailScreen(props) {
   const recipe = props.route.params; // recipe passed from previous screen
@@ -40,9 +41,9 @@ export default function RecipeDetailScreen(props) {
       <View style={styles.topButtonsContainer}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
-          style={styles.backButton}
+          style={[styles.backButton, { backgroundColor: "white" }]}
         >
-          <Text>Back</Text>
+          <Ionicons name="chevron-back" size={hp(3.2)} color="#F59E0B" />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={handleToggleFavorite}
@@ -53,7 +54,11 @@ export default function RecipeDetailScreen(props) {
             },
           ]}
         >
-          <Text>{isFavourite ? "♥" : "♡"}</Text>
+          <Ionicons
+            name={isFavourite ? "heart" : "heart-outline"}
+            size={hp(3.2)}
+            color={isFavourite ? "red" : "gray"}
+          />
         </TouchableOpacity>
       </View>
 
