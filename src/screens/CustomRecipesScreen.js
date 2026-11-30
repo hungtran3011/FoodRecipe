@@ -28,12 +28,18 @@ import {
     );
     console.log('favoriteRecipe from custom',favoriteRecipe);
     
-    const isFavourite = favoriteRecipe.includes(recipe.idCategory); // Adjust this according to your recipe structure
-  
+    const isFavourite = recipe
+      ? favoriteRecipe.some((fav) =>
+          recipe.idFood
+            ? fav.idFood === recipe.idFood
+            : fav.title === recipe.title && fav.image === recipe.image
+        )
+      : false;
+
     if (!recipe) {
       return (
         <View style={styles.container}>
-          <Text style={styles.title}>No Recipe Details Available</Text>
+          <Text style={styles.recipeTitle}>No Recipe Details Available</Text>
         </View>
       );
     }

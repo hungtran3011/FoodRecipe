@@ -38,7 +38,7 @@ export default function FavoriteScreen() {
             borderRadius: 5,
             marginTop: 10,
             width: 100,
-            alignItems: "center ",
+            alignItems: "center",
           }}
         >
           <Text style={{ color: "#fff" }}>Go back</Text>
@@ -73,7 +73,35 @@ export default function FavoriteScreen() {
       >
         <Text style={{ color: "#fff" }}>Go back</Text>
       </TouchableOpacity>
-    
+
+      <FlatList
+        data={favoriteRecipesList}
+        keyExtractor={(item, index) =>
+          item.idFood ? item.idFood.toString() : index.toString()
+        }
+        contentContainerStyle={styles.listContentContainer}
+        renderItem={({ item }) => {
+          const title = item.recipeName || item.title || "";
+          const imageUri = item.recipeImage || item.image;
+          return (
+            <TouchableOpacity
+              style={styles.cardContainer}
+              onPress={() =>
+                item.recipeName
+                  ? navigation.navigate("RecipeDetail", item)
+                  : navigation.navigate("CustomRecipesScreen", { recipe: item })
+              }
+            >
+              {imageUri && (
+                <Image source={{ uri: imageUri }} style={styles.recipeImage} />
+              )}
+              <Text style={styles.recipeTitle}>
+                {title.length > 20 ? title.slice(0, 20) + "..." : title}
+              </Text>
+            </TouchableOpacity>
+          );
+        }}
+      />
     </>
   );
 }
